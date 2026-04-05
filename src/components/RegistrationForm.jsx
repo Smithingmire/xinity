@@ -54,7 +54,7 @@ export function RegistrationForm() {
         throw new Error(data.error || "Failed to register");
       }
 
-      if (joinTeam && formData.skills && formData.role) {
+      if (formData.skills && formData.role) {
         await fetch("/api/team", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -119,8 +119,7 @@ export function RegistrationForm() {
                   type="text" 
                   value={formData.name} 
                   onChange={e => setFormData({...formData, name: e.target.value})} 
-                  readOnly={!!user?.displayName}
-                  className={`w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 transition-all placeholder:text-zinc-600 ${user?.displayName ? "opacity-60" : ""}`}
+                  className={`w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 transition-all placeholder:text-zinc-600`}
                   placeholder="Full Name" 
                 />
               </div>
@@ -163,63 +162,36 @@ export function RegistrationForm() {
               </div>
             </div>
 
-            <div className="glass-card p-5 border border-[#22D3EE]/20">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={joinTeam}
-                  onChange={(e) => setJoinTeam(e.target.checked)}
-                  className="w-5 h-5 rounded accent-[#6366F1]"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-zinc-300">Your Skills *</label>
+                <input 
+                  type="text" 
+                  required
+                  value={formData.skills} 
+                  onChange={e => setFormData({...formData, skills: e.target.value})} 
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 transition-all placeholder:text-zinc-600" 
+                  placeholder="React, Python, UI/UX" 
                 />
-                <div>
-                  <span className="text-white font-semibold text-sm">Also join the Team Matcher</span>
-                  <p className="text-zinc-500 text-xs mt-0.5">Let others find and connect with you for hackathons</p>
-                </div>
-              </label>
-              
-              <AnimatePresence>
-                {joinTeam && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-zinc-300">Your Skills *</label>
-                        <input 
-                          type="text" 
-                          required={joinTeam}
-                          value={formData.skills} 
-                          onChange={e => setFormData({...formData, skills: e.target.value})} 
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/50 transition-all placeholder:text-zinc-600" 
-                          placeholder="React, Python, UI/UX" 
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-zinc-300">Your Role *</label>
-                        <select
-                          required={joinTeam}
-                          value={formData.role}
-                          onChange={e => setFormData({...formData, role: e.target.value})}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/50 transition-all appearance-none"
-                        >
-                          <option value="" className="bg-[#050810]">Select role...</option>
-                          <option value="Frontend Dev" className="bg-[#050810]">Frontend Dev</option>
-                          <option value="Backend Dev" className="bg-[#050810]">Backend Dev</option>
-                          <option value="Full Stack Dev" className="bg-[#050810]">Full Stack Dev</option>
-                          <option value="AI Engineer" className="bg-[#050810]">AI Engineer</option>
-                          <option value="Designer" className="bg-[#050810]">Designer</option>
-                          <option value="Blockchain Dev" className="bg-[#050810]">Blockchain Dev</option>
-                          <option value="Other" className="bg-[#050810]">Other</option>
-                        </select>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-zinc-300">Your Role *</label>
+                <select
+                  required
+                  value={formData.role}
+                  onChange={e => setFormData({...formData, role: e.target.value})}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 transition-all appearance-none"
+                >
+                  <option value="" className="bg-[#050810]">Select role...</option>
+                  <option value="Frontend Dev" className="bg-[#050810]">Frontend Dev</option>
+                  <option value="Backend Dev" className="bg-[#050810]">Backend Dev</option>
+                  <option value="Full Stack Dev" className="bg-[#050810]">Full Stack Dev</option>
+                  <option value="AI Engineer" className="bg-[#050810]">AI Engineer</option>
+                  <option value="Designer" className="bg-[#050810]">Designer</option>
+                  <option value="Blockchain Dev" className="bg-[#050810]">Blockchain Dev</option>
+                  <option value="Other" className="bg-[#050810]">Other</option>
+                </select>
+              </div>
             </div>
 
             <motion.button 

@@ -1,49 +1,62 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Rocket } from "lucide-react";
+import { Users, Code, Layout, Lock } from "lucide-react";
 
 export function TeamMatcher() {
   return (
     <section id="team-matcher" className="py-28 relative">
-      <div className="max-w-4xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <motion.div
-          className="glass-card p-12 md:p-16 relative overflow-hidden text-center"
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="absolute top-[-80px] right-[-80px] w-72 h-72 bg-[#7C3AED] rounded-full blur-[140px] opacity-10"></div>
-          <div className="absolute bottom-[-60px] left-[-60px] w-56 h-56 bg-[#06B6D4] rounded-full blur-[120px] opacity-8"></div>
-
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#7C3AED]/8 border border-[#7C3AED]/15 text-[#7C3AED] text-xs font-bold tracking-wider mb-6"
-            animate={{ boxShadow: ["0 0 8px rgba(124,58,237,0.1)", "0 0 16px rgba(124,58,237,0.2)", "0 0 8px rgba(124,58,237,0.1)"] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
-            <Sparkles className="w-3 h-3" /> COMING SOON
+          <motion.div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-zinc-400 text-xs font-bold tracking-wider mb-5">
+            <Users className="w-3 h-3 text-[#38BDF8]" /> FIND YOUR SQUAD
           </motion.div>
-
-          <div className="w-20 h-20 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-[#7C3AED]/10 to-[#06B6D4]/10 border border-white/[0.04] flex items-center justify-center">
-            <Rocket className="w-10 h-10 text-[#7C3AED]/60" />
-          </div>
-
-          <h2 className="text-3xl md:text-4xl font-black mb-4">
-            Team <span className="gradient-text">Matcher</span>
+          <h2 className="text-4xl md:text-5xl font-black mb-4">
+            Team <span className="gradient-text">Finder</span>
           </h2>
-          <p className="text-zinc-500 max-w-md mx-auto mb-8 leading-relaxed">
-            Our smart team matching system is being built. Soon you'll be able to find the perfect teammates, connect, and chat — all in one place.
+          <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
+            Connect with participants, match with complementary skills, and build your dream team.
+            Our smart matching algorithm is currently in development.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {["Smart Matching", "Real-time Chat", "Connection Requests", "Skill-based Search"].map((feature) => (
-              <span key={feature} className="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.05] text-zinc-500 text-xs font-medium">
-                {feature}
-              </span>
-            ))}
-          </div>
         </motion.div>
+
+        <div className="max-w-4xl mx-auto">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="glass-card p-10 md:p-16 text-center relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#6366F1] rounded-full blur-[150px] opacity-[0.08]"></div>
+            
+            <div className="relative z-10 flex flex-col items-center justify-center">
+              <div className="w-20 h-20 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center mb-6 shadow-xl">
+                <Lock className="w-8 h-8 text-zinc-400" />
+              </div>
+              
+              <h3 className="text-3xl font-bold text-white mb-4">Coming Soon</h3>
+              <p className="text-zinc-400 max-w-lg mb-8 leading-relaxed">
+                We&apos;re currently polishing the Team Matcher to ensure the best possible experience. 
+                Register for the community now, and you&apos;ll be the first to know when it goes live!
+              </p>
+              
+              <a href="#register" className="px-8 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-medium transition-all hover:border-[#38BDF8]/30 flex items-center gap-2">
+                Register to stay updated
+              </a>
+            </div>
+            
+            {/* Background floating icons */}
+            <Users className="absolute top-10 left-10 w-16 h-16 text-white/[0.01] animate-float rotate-12" />
+            <Code className="absolute bottom-10 right-10 w-24 h-24 text-white/[0.02] animate-float-delay -rotate-12" />
+            <Layout className="absolute bottom-20 left-20 w-12 h-12 text-[#38BDF8]/[0.02] animate-float-slow" />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

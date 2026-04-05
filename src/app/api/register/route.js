@@ -21,13 +21,24 @@ export async function POST(req) {
     const existing = await getDocs(q);
 
     if (!existing.empty) {
+      // Update existing record
+      const docId = existing.docs[0].id;
+      const { doc, updateDoc } = await import("firebase/firestore");
+      const docRef = doc(db, "registrations", docId);
+      
+      await updateDoc(docRef, {
+        name,
+        college,
+        teamName: teamName || "",
+      });
+      
       return NextResponse.json(
-        { error: "Email already registered" },
-        { status: 409 }
+        { success: true, message: "Profile updated", data: { id: docId, name, email, college, teamName } },
+        { status: 200 }
       );
     }
 
-    // Save to Firestore
+    // Save to Firestore (New Registration)
     const docRef = await addDoc(registrationsRef, {
       name,
       email,

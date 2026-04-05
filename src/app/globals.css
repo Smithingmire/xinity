@@ -3,18 +3,18 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  /* ═══ NEON DARK THEME ═══ */
-  --color-neon-purple: #B66DFF;
-  --color-neon-cyan: #00FFFF;
-  --color-neon-green: #00FFAB;
-  --color-neon-pink: #FF6EC7;
-  --color-neon-yellow: #FFD600;
-  --color-neon-blue: #00D4FF;
-  --color-primary: #B66DFF;
-  --color-accent: #00FFFF;
-  --color-glow: #FF6EC7;
-  --color-dark-bg: #050810;
-  --color-dark-surface: #0A0E1A;
+  /* ═══ PROFESSIONAL DARK THEME ═══ */
+  --color-neon-purple: #6366F1; /* Indigo */
+  --color-neon-cyan: #38BDF8; /* Sky Blue */
+  --color-neon-green: #10B981; /* Emerald */
+  --color-neon-pink: #8B5CF6; /* Violet */
+  --color-neon-yellow: #F59E0B; /* Amber */
+  --color-neon-blue: #3B82F6; /* Blue */
+  --color-primary: #6366F1;
+  --color-accent: #38BDF8;
+  --color-glow: #818CF8;
+  --color-dark-bg: #030712; /* Deep Slate/Gray */
+  --color-dark-surface: #111827;
 }
 
 body {
@@ -50,12 +50,11 @@ body {
 }
 
 .glass-card:hover {
-  background: rgba(10, 14, 26, 0.9);
-  border-color: rgba(0, 255, 255, 0.15);
+  background: rgba(17, 24, 39, 0.9);
+  border-color: rgba(56, 189, 248, 0.2);
   box-shadow:
-    0 0 40px rgba(182, 109, 255, 0.06),
-    0 0 80px rgba(0, 255, 255, 0.03),
-    0 8px 32px rgba(0, 0, 0, 0.5);
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(99, 102, 241, 0.05);
 }
 
 /* ═══════════════════════════════════════════════
@@ -82,12 +81,12 @@ body {
    Gradient Text — Neon animated
    ═══════════════════════════════════════════════ */
 .gradient-text {
-  background: linear-gradient(135deg, #B66DFF, #00FFFF, #FF6EC7, #00FFAB, #B66DFF);
+  background: linear-gradient(135deg, #818CF8, #38BDF8, #A78BFA, #38BDF8, #818CF8);
   background-size: 400% 400%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradient-shift 5s ease infinite;
+  animation: gradient-shift 6s ease infinite;
 }
 
 @keyframes gradient-shift {

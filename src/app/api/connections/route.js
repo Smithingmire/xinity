@@ -4,6 +4,8 @@ import {
   collection, addDoc, getDocs, query, where, updateDoc, doc, or, serverTimestamp,
 } from "firebase/firestore";
 
+export const dynamic = "force-dynamic";
+
 // GET — list connections for a user
 export async function GET(req) {
   try {

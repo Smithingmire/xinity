@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Terminal, ChevronDown, Zap } from "lucide-react";
 
@@ -14,13 +15,16 @@ const floatingParticles = Array.from({ length: 8 }, (_, i) => ({
 }));
 
 export function Hero() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050810] px-4">
       {/* Neon Grid + Dark Background */}
       <div className="absolute inset-0">
         {/* Grid lines with neon tint */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(182,109,255,0.015)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-        
+
         {/* Neon glow orbs */}
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.15, 0.3, 0.15] }}
@@ -45,7 +49,7 @@ export function Hero() {
       </div>
 
       {/* Floating neon particles */}
-      {floatingParticles.map((p) => (
+      {mounted && floatingParticles.map((p) => (
         <motion.div
           key={p.id}
           className="absolute rounded-full"
@@ -77,7 +81,7 @@ export function Hero() {
               <Zap className="w-3.5 h-3.5" />Official Xinity Platform
             </span>
           </motion.div>
-          
+
           {/* Main heading */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-6 text-white leading-tight">
             <motion.span
@@ -86,7 +90,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="block"
             >
-              Build Together.
+              Build.
             </motion.span>
             <motion.span
               initial={{ opacity: 0, x: 30 }}
@@ -94,7 +98,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="block"
             >
-              Compete Better.
+              Learn.
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -103,7 +107,7 @@ export function Hero() {
               className="block gradient-text"
               style={{ textShadow: "0 0 60px rgba(182,109,255,0.15)" }}
             >
-              Win Hackathons.
+              Grow.
             </motion.span>
           </h1>
 

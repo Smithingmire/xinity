@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/firebase";
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const snapshot = await getDocs(collection(db, "team_members"));
@@ -29,7 +31,30 @@ export async function POST(req) {
       );
     }
 
-    const docRef = await addDoc(collection(db, "team_members"), {
+    const teamRef = collection(db, "team_members");
+    const { query, where, getDocs, doc, updateDoc } = await import("firebase/firestore");
+    const q = query(teamRef, where("email", "==", email));
+    const existing = await getDocs(q);
+    
+    if (!existing.empty) {
+      // Update existing team profile
+      const docId = existing.docs[0].id;
+      const docRef = doc(db, "team_members", docId);
+      
+      await updateDoc(docRef, {
+        name,
+        skills,
+        role,
+        available: true
+      });
+      
+      return NextResponse.json(
+        { success: true, message: "Team profile updated", data: { id: docId, name, skills, role, email } },
+        { status: 200 }
+      );
+    }
+
+    const docRef = await addDoc(teamRef, {
       name,
       skills,
       role,
