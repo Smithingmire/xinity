@@ -87,8 +87,8 @@ export function AuthModal() {
                   key={t}
                   onClick={() => switchTab(t)}
                   className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all duration-300 ${tab === t
-                      ? "bg-[#6366F1] text-white shadow-lg shadow-[#6366F1]/30"
-                      : "text-zinc-400 hover:text-white"
+                    ? "bg-[#6366F1] text-white shadow-lg shadow-[#6366F1]/30"
+                    : "text-zinc-400 hover:text-white"
                     }`}
                 >
                   {t === "login" ? "Login" : "Sign Up"}
@@ -198,13 +198,13 @@ export function AuthModal() {
               </AnimatePresence>
             </form>
 
-            <div className="text-center text-zinc-500 text-xs mt-6 relative z-10">
+            <p className="text-center text-zinc-500 text-xs mt-6 relative z-10">
               {tab === "login" ? (
                 <>Don&apos;t have an account? <button onClick={() => switchTab("signup")} className="text-[#6366F1] hover:underline font-semibold">Sign Up</button></>
               ) : (
                 <>Already have an account? <button onClick={() => switchTab("login")} className="text-[#6366F1] hover:underline font-semibold">Login</button></>
               )}
-            </div>
+            </p>
           </motion.div>
         </motion.div>
       )}
